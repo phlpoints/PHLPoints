@@ -13,7 +13,7 @@
 <meta property="og:title" content="AA Dining in Philadelphia">
 <meta property="og:description" content="How AAdvantage Dining works in Philadelphia, including VIP status at 5 miles per dollar.">
 <meta property="og:url" content="https://phlpoints.com/aa-dining/">
-<meta property="og:image" content="https://phlpoints.com/img/og-default.jpg">
+<meta property="og:image" content="https://phlpoints.com/img/og-default.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2087,7 +2087,7 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
     var live = picks.filter(function (k) {
       var sp = day(k.spotted), dep = day(k.depart);
       if (dep && dep < today) return false;
-      if (sp && (today - sp) / 86400000 > 21) return false;
+      if (sp && (today - sp) / 86400000 > ((dep && (dep - sp) / 86400000 > 60) ? 45 : 21)) return false;
       return true;
     }).sort(function (a, b) { return (day(b.spotted) || 0) - (day(a.spotted) || 0); });
     if (!live.length) { list.innerHTML = '<tbody><tr><td class="none">No picks right now. New finds are posted here as soon as I spot them, so check back soon.</td></tr></tbody>'; return; }

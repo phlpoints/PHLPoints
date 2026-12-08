@@ -2049,7 +2049,7 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
     var live = picks.filter(function (k) {
       var sp = day(k.spotted), dep = day(k.depart);
       if (dep && dep < today) return false;
-      if (sp && (today - sp) / 86400000 > 21) return false;
+      if (sp && (today - sp) / 86400000 > ((dep && (dep - sp) / 86400000 > 60) ? 45 : 21)) return false;
       return true;
     }).sort(function (a, b) { return (day(b.spotted) || 0) - (day(a.spotted) || 0); });
     if (!live.length) { list.innerHTML = '<tbody><tr><td class="none">No picks right now. New finds are posted here as soon as I spot them, so check back soon.</td></tr></tbody>'; return; }
