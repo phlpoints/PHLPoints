@@ -2221,7 +2221,7 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
   });
 </script>
 <script data-goatcounter="https://phlpoints.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<div class="nl-pop" id="nl-pop" hidden><div class="nl-card" role="dialog" aria-modal="true" aria-labelledby="nl-pop-h"><button class="nl-x" type="button" aria-label="Close">×</button><div class="nl-ico" aria-hidden="true">✉️</div><h2 id="nl-pop-h">PHL Points Weekly</h2><p>Every Friday I send this week&#39;s top five deals and one strategy.</p><div class="nl-form" data-form="f3d95554-dcaa-430b-a574-2fe9b888ff14"></div></div></div>
+<div class="nl-pop" id="nl-pop" hidden><div class="nl-card" role="dialog" aria-modal="true" aria-labelledby="nl-pop-h"><button class="nl-x" type="button" aria-label="Close">×</button><div class="nl-ico" aria-hidden="true">✉️</div><h2 id="nl-pop-h">PHL Points Weekly</h2><p>Every Friday I send this week&#39;s top five deals and one strategy.</p><div class="nl-form" data-form="f3d95554-dcaa-430b-a574-2fe9b888ff14"></div><a class="nl-fb" hidden href="https://phlpoints.beehiiv.com/subscribe?utm_source=phlpoints" target="_blank" rel="noopener">Sign up →</a></div></div>
 <style>
 .nl-pop { position: fixed; inset: 0; z-index: 200; background: rgba(12,26,44,.6); display: grid; place-items: center; padding: 20px; }
 .nl-pop[hidden] { display: none; }
@@ -2231,6 +2231,8 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
 .nl-ico { width: 54px; height: 54px; margin: 0 auto; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 26px; }
 .nl-x { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
 .nl-form { min-height: 50px; }
+.nl-fb { display: inline-block; background: #f6c372; color: #12223a; font-weight: 700; padding: 12px 22px; border-radius: 8px; text-decoration: none; }
+.nl-fb[hidden] { display: none; }
 .nl-form .mock { display: flex; background: #fff; border-radius: 8px; overflow: hidden; font: 16px Inter, sans-serif; text-align: left; }
 .nl-form .mock span { flex: 1; padding: 14px 16px; color: #9ca3af; }
 .nl-form .mock b { background: #f6c372; color: #12223a; padding: 14px 20px; }
@@ -2238,7 +2240,7 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
 <script>
 (function(){var pop=document.getElementById('nl-pop');if(!pop)return;
 function close(){pop.hidden=true;}
-document.querySelectorAll('a.news-top').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();pop.hidden=false;var b=pop.querySelector('.nl-form');if(!b.dataset.on){b.dataset.on=1;var sc=document.createElement('script');sc.async=true;sc.src='https://subscribe-forms.beehiiv.com/v3/loader.js';sc.setAttribute('data-beehiiv-form',b.dataset.form);b.appendChild(sc);}});});
+document.querySelectorAll('a.news-top').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();pop.hidden=false;var b=pop.querySelector('.nl-form');if(!b.dataset.on){b.dataset.on=1;var sc=document.createElement('script');sc.async=true;sc.src='https://subscribe-forms.beehiiv.com/v3/loader.js';sc.setAttribute('data-beehiiv-form',b.dataset.form);b.appendChild(sc);setTimeout(function(){var w=b.querySelector('iframe');if(!w||w.parentElement.offsetHeight<20)pop.querySelector('.nl-fb').hidden=false;},7000);}});});
 pop.addEventListener('click',function(e){if(e.target===pop||e.target.closest('.nl-x'))close();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();
 </script>
