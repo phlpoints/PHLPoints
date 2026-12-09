@@ -2022,7 +2022,7 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
     if (document.getElementById('shop-list')) document.getElementById('shop-list').innerHTML = extra.map(function (s) { return row('\u2605 ' + s.store, s.rate, s.note); }).join('') + (shop.length ? shop.map(function (s, i) { return row((i + 1) + '. ' + s.store, s.rate, s.note); }).join('') : row('No offers', 'Check the AA Shopping portal'));
     var dine = d.dining || [], dl = document.getElementById('dine-list');
     if (!dl) {} else if (dine.length) {
-      dl.innerHTML = dine.slice(0, 10).map(function (r, i) { var rt = String(r.area || '').match(/[\d.]+★\s*\([\d,]+ reviews\)/); return row((i + 1) + '. ' + r.name, r.cuisine, rt ? rt[0] : ''); }).join('');
+      dl.innerHTML = dine.slice(0, 10).map(function (r, i) { return row((i + 1) + '. ' + r.name, r.cuisine, ''); }).join('');
     } else {
       dl.innerHTML = '<div class="dl-note">' + esc(d.dining_note || 'Restaurant list coming soon.') + '</div>';
     }
