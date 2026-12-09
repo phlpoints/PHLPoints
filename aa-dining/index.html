@@ -762,6 +762,16 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
 .hs-levels .hs-lv-h{margin:0 0 14px!important;font-size:1.1rem;text-transform:uppercase;letter-spacing:.02em}
 .hs-levels .lv4{margin:0}
 .hs-levels .note{margin:14px 0 0}
+/* lv-compact */
+.hs-levels .lv-more-out{display:block;text-align:center;margin:12px 0 0!important;padding:10px!important}
+.hs-levels .lv4{gap:12px!important}
+.hs-levels .lv4 .trip-route{padding:12px 16px!important}
+.hs-levels .lv4 .trip-route b{font-size:1.35rem!important;line-height:1.15}
+.hs-levels .lv4 .trip-route em{font-size:.64rem!important}
+.hs-levels .lv4 .trip-lines{padding:6px 16px 10px!important}
+.hs-levels .lv4 .trip-lines>div{padding:6px 0!important}
+.hs-levels .lv4 .trip-lines dd{font-size:.95rem!important}
+.hs-levels .lv4 .total dd{font-size:1.25rem!important}
 /* lv-mobile */
 @media (max-width:560px){
 .hs-levels .lv4{grid-template-columns:1fr 1fr!important;gap:10px!important}
@@ -777,7 +787,6 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
 .hs-levels .lv4 .trip-more{margin:2px 10px 10px!important;padding:7px 8px!important;font-size:.8rem!important}
 }
 /* lv-more */
-.lv-more-out{display:none}
 @media (max-width:560px){.hs-levels .lv-best .trip-more{display:none!important}.hs-levels .lv-more-out{display:block;text-align:center;margin:12px 0 0!important;padding:10px!important}}
 /* h1-short */
 @media (max-width:560px){.page-head h1 .h1-x{display:none}}
@@ -856,7 +865,6 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
             <div><dt>A $100 dinner</dt><dd>700 miles</dd></div>
             <div class="total"><dt>Miles per $1</dt><dd>7</dd></div>
           </dl>
-          <a class="trip-more" href="/strategies/aa-dining-philly/">Read the full strategy →</a>
         </article>
       </div>
       <a class="trip-more lv-more-out" href="/strategies/aa-dining-philly/">Read the full strategy →</a>
@@ -865,10 +873,10 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
       </section>
 
       <div class="sec-head" id="top-10">
-        <div><h3>Top 10 Philly Restaurants on AA Dining</h3></div>
+        <div><h3>Top 10 Philly Restaurants on AA Dining</h3><p class="intro">A rotating list of some of the highest rated restaurants in Philadelphia and its suburbs that are available on AA Dining. Utilize these restaurants to receive the multiplied miles explained above.</p></div>
       </div>
       <article class="trip deal-card cat-list">
-        <div class="trip-route"><b>Top 10</b><span aria-hidden="true">·</span><b>AA Dining</b><em>Philadelphia · from 527 participating restaurants within 30 miles</em></div>
+        <div class="trip-route"><b>Top 10</b><span aria-hidden="true">·</span><b>AA Dining</b><em>Philadelphia and suburbs in PA and NJ · updated weekly</em></div>
         <dl class="trip-lines" id="dine-list"></dl>
       </article>
 
