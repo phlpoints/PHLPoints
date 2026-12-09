@@ -765,6 +765,11 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
 .post-wrap h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; font-stretch: 112%; text-transform: uppercase; line-height: 1.05; margin: 12px 0 18px; }
 .post-wrap h1 { font-size: clamp(1.9rem, 3.4vw, 2.6rem) !important; max-width: 1000px; }
 .post-wrap .post-hero { max-width: 760px; display: block; margin-left: auto !important; margin-right: auto !important; }
+/* lists-moved */
+.cat-list { max-width: none; margin-top: 4px; }
+.cat-list #shop-list, .cat-list #dine-list { max-height: none !important; overflow: visible; }
+.picks-scroll { max-height: min(78vh, 860px) !important; }
+@media (max-width: 560px) { .picks-scroll { max-height: 74vh !important; } }
 </style>
 <meta name="impact-site-verification" value="a5431f1f-4d34-41f9-9aa1-87e5e3ec1e27">
 </head>
@@ -2013,7 +2018,7 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
   // Philly Deals: render the daily data block
   (function () {
     var el = document.getElementById('deals-data');
-    if (!el || !document.getElementById('shop-list')) return;
+    if (!el || !(document.getElementById('shop-list') || document.getElementById('dine-list'))) return;
     var d; try { d = JSON.parse(el.textContent); } catch (e) { return; }
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function row(k, v, small) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + (small ? ' <small>' + esc(small) + '</small>' : '') + '</dd></div>'; }
@@ -2025,9 +2030,9 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
     var shop = (d.shopping || []).slice(0, 10);
     var today = new Date(); today = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
     var extra = (d.shopping_extra || []).filter(function (s) { return !s.until || s.until >= today; });
-    document.getElementById('shop-list').innerHTML = extra.map(function (s) { return row('\u2605 ' + s.store, s.rate, s.note); }).join('') + (shop.length ? shop.map(function (s, i) { return row((i + 1) + '. ' + s.store, s.rate, s.note); }).join('') : row('No offers', 'Check the AA Shopping portal'));
+    if (document.getElementById('shop-list')) document.getElementById('shop-list').innerHTML = extra.map(function (s) { return row('\u2605 ' + s.store, s.rate, s.note); }).join('') + (shop.length ? shop.map(function (s, i) { return row((i + 1) + '. ' + s.store, s.rate, s.note); }).join('') : row('No offers', 'Check the AA Shopping portal'));
     var dine = d.dining || [], dl = document.getElementById('dine-list');
-    if (dine.length) {
+    if (!dl) {} else if (dine.length) {
       dl.innerHTML = dine.slice(0, 10).map(function (r, i) { var rt = String(r.area || '').match(/[\d.]+★\s*\([\d,]+ reviews\)/); return row((i + 1) + '. ' + r.name, r.cuisine, rt ? rt[0] : ''); }).join('');
     } else {
       dl.innerHTML = '<div class="dl-note">' + esc(d.dining_note || 'Restaurant list coming soon.') + '</div>';
