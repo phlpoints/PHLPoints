@@ -755,6 +755,14 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
 .cat-list #shop-list, .cat-list #dine-list { max-height: none !important; overflow: visible; }
 .picks-scroll { max-height: min(78vh, 860px) !important; }
 @media (max-width: 560px) { .picks-scroll { max-height: 74vh !important; } }
+/* nl-first */
+.nl-first{display:flex;align-items:center;gap:20px;margin:28px 0 8px;padding:22px 26px;border-radius:16px;background:var(--paper);border:1px solid var(--line);border-left:4px solid #f6c372}
+.nl-first .nlf-text b{display:block;font-size:1.15rem;color:var(--ink);margin-bottom:4px}
+.nl-first .nlf-text p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.5}
+.nl-first .nlf-btn{flex:none;display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;background:#f6c372;color:#12223a!important;text-decoration:none;font-weight:800;margin-left:auto}
+.nl-first .nlf-btn:hover{background:#ee9b2f}
+.nl-first .nlf-btn svg{width:18px;height:18px}
+@media (max-width:640px){.nl-first{flex-direction:column;align-items:stretch;padding:20px}.nl-first .nlf-btn{justify-content:center;margin-left:0}}
 </style>
 <meta name="impact-site-verification" value="a5431f1f-4d34-41f9-9aa1-87e5e3ec1e27">
 </head>
@@ -790,7 +798,7 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
         <div class="post-body">
 <p class="post-lede">A free email every Friday with my top PHL reward flights and one strategy for earning and using American Airlines miles.</p>
         </div>
-        <a class="portal-link news-pill" data-goatcounter-click="newsletter-page" data-goatcounter-title="Newsletter signup (newsletter page)" href="https://phlpoints.beehiiv.com/subscribe?utm_source=phlpoints&amp;utm_campaign=newsletter-page" target="_blank" rel="noopener"><span class="pl-ico" aria-hidden="true">✉️</span><span><b>Weekly email</b><small>Most Fridays I send this week&#39;s top five deals and one strategy.</small></span><span class="pl-go">Sign up →</span></a>
+        <div class="nl-first"><div class="nlf-text"><b>Weekly Newsletter Sign Up</b><p>New Strategies are Released by Email Every Friday Along with my Top Reward Flights.</p></div><a class="nlf-btn news-top" href="/newsletter/" data-goatcounter-click="newsletter-newsletter-page" data-goatcounter-title="Newsletter signup (newsletter-page)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><b>Sign Up</b></a></div>
         <h2 style="margin:44px 0 20px">Every Issue</h2>
         <div class="strat-grid nl-list">
 <a class="strat-card" href="/strategies/flying-without-status/">
