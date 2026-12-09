@@ -740,6 +740,18 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
 .cat-list #shop-list, .cat-list #dine-list { max-height: none !important; overflow: visible; }
 .picks-scroll { max-height: min(78vh, 860px) !important; }
 @media (max-width: 560px) { .picks-scroll { max-height: 74vh !important; } }
+/* nl-first */
+.nl-first{display:flex;align-items:center;gap:20px;margin:28px 0 8px;padding:22px 26px;border-radius:16px;background:var(--paper);border:1px solid var(--line);border-left:4px solid #f6c372}
+.nl-first .nlf-text b{display:block;font-size:1.15rem;color:var(--ink);margin-bottom:4px}
+.nl-first .nlf-text p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.5}
+.nl-first .nlf-btn{flex:none;display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;background:#f6c372;color:#12223a!important;text-decoration:none;font-weight:800;margin-left:auto}
+.nl-first .nlf-btn:hover{background:#ee9b2f}
+.nl-first .nlf-btn svg{width:18px;height:18px}
+@media (max-width:640px){.nl-first{flex-direction:column;align-items:stretch;padding:20px}.nl-first .nlf-btn{justify-content:center;margin-left:0}}
+/* gear-sec */
+.post-body h2.gear-sec{font-size:clamp(1.5rem,3.4vw,2rem);text-transform:uppercase;letter-spacing:.01em;margin:40px 0 18px;padding-bottom:10px;border-bottom:3px solid #f6c372}
+.post-body h2.gear-sec#gear{margin-top:28px}
+.amz-note{margin-top:22px}
 </style>
 <meta name="impact-site-verification" value="a5431f1f-4d34-41f9-9aa1-87e5e3ec1e27">
 </head>
@@ -776,6 +788,7 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
         
         <div class="post-body">
 <p class="post-lede">I have flown my family from PHL to Europe more times than I can count, and after years of trial and error these are the things that come on every trip.</p>
+<h2 class="gear-sec" id="gear">Travel Gear</h2>
 <h2 id="carry-on" style="scroll-margin-top:90px">1. Samsonite Freeform Hardside Carry-On</h2>
 <p>I have used this luggage on every flight. It fits comfortably in the overhead and through security and has enough space to get me through a week in Europe. Most PHL flights to Europe leave in the evening and land early the next morning, and the last thing you want after an overnight flight is to wait at baggage claim. It rolls smoothly on four spinner wheels, expands when you need extra room on the way home, and has a TSA lock. Always check your airline's carry-on limits, especially on smaller European carriers.</p>
 <p><a data-goatcounter-click="amazon-samsonite" data-goatcounter-title="Amazon: Samsonite carry-on" href="https://www.amazon.com/dp/B01M0A3BKH?tag=phlpoints-20" target="_blank" rel="sponsored nofollow noopener">See the Samsonite Freeform carry-on on Amazon →</a></p>
@@ -795,7 +808,8 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
 <h2>6. Ring Outdoor Cam 2K</h2>
 <p>When I am away, I always feel better being able to check on my house. I have found this camera invaluable for securing my house while I am on my travels. It runs on a battery, so there is no wiring to install, and it records wide-angle 2K video with 6x enhanced zoom and night vision that I can pull up in the Ring app from anywhere.</p>
 <p><a data-goatcounter-click="amazon-ring-outdoor-cam" data-goatcounter-title="Amazon: Ring Outdoor Cam" href="https://link.amazon/B02ejsTkm" target="_blank" rel="sponsored nofollow noopener">See the Ring Outdoor Cam 2K on Amazon →</a></p>
-<h2 id="language" style="scroll-margin-top:130px;margin-top:44px">Next Level Travel: Language Learning</h2>
+<p class="post-note amz-note">I use all six myself. These brands do not pay me to recommend them, but as an Amazon Associate I earn from qualifying purchases.</p>
+<h2 class="gear-sec" id="language" style="scroll-margin-top:130px">Language Learning</h2>
 <img class="post-hero" style="margin:6px auto 14px" src="/img/strat-italki.jpg" alt="The Colosseum in Rome at sunrise" loading="lazy">
 <p>I love Italy. From the food to the history to the scenery to the people. I love it all. Granted, my family is from Italy so I am a bit biased but I think we can all agree it is a great country with the best food. So when I was preparing for my trip to Rome, I decided to learn some Italian phrases. I never expected it to work (as I was always a terrible language student) but then I found italki.com where I have a wonderful tutor/certified teacher from Venice and regularly practice with LingQ.</p>
 <h3 style="margin:24px 0 8px">How italki Works</h3>
@@ -804,11 +818,8 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
 <h3 style="margin:24px 0 8px">How LingQ Works</h3>
 <p>LingQ works through immersion in the language by reading and listening to real content, like news stories, podcasts and short lessons, at your level. When you come across a word you do not know, you click on it to see the meaning and LingQ saves it so you can review it later. You can even import articles or videos you are already interested in and turn them into lessons. Unlike many other apps (and I tried quite a few), learning from real stories and conversations helps the language stick.</p>
 <a class="slim-ref" data-goatcounter-click="lingq-card" data-goatcounter-title="LingQ link (card)" href="https://www.lingq.com/?referral=phlpoints" target="_blank" rel="sponsored nofollow noopener"><span class="sr-ico" aria-hidden="true">📚</span><span class="sr-txt"><b>Try LingQ with my link</b><small>Sign up with my link and we both get 100 bonus LingQs. I earn a commission too.</small><small class="lq-sale" data-until="2026-11-28T07:00:00Z" style="color:#c4452f;font-weight:700">Black Friday sale: up to 40% off Premium Plus through Nov. 27.</small><script>(function(){var e=document.querySelector(".lq-sale");if(e&&new Date()>new Date(e.dataset.until))e.remove();})();</script></span><span class="sr-go">Start learning →</span></a>
-<p class="post-cta">Pair these with a great reward flight. See the latest PHL deals to Paris, Dublin and more on <a href="/deals/">Today's Deals</a>.</p>
-<p class="post-note">I use all six myself. These brands do not pay me to recommend them, but as an Amazon Associate I earn from qualifying purchases.</p>
         </div>
-        
-        <a class="portal-link news-pill" data-goatcounter-click="newsletter-post-europe-gear" data-goatcounter-title="Newsletter signup (post-europe-gear)" href="https://phlpoints.beehiiv.com/?utm_source=phlpoints&amp;utm_campaign=post-europe-gear" target="_blank" rel="noopener"><span class="pl-ico" aria-hidden="true">✉️</span><span><b>Weekly email</b><small>Most Fridays I send this week&#39;s top five deals and one strategy.</small></span><span class="pl-go">Sign up →</span></a>
+<div class="nl-first"><div class="nlf-text"><b>Weekly Newsletter Sign Up</b><p>New Strategies are Released by Email Every Friday Along with my Top Reward Flights.</p></div><a class="nlf-btn news-top" href="/newsletter/" data-goatcounter-click="newsletter-gear" data-goatcounter-title="Newsletter signup (travel gear page)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><b>Sign Up</b></a></div>
       </article>
       <nav class="hops" aria-label="Page navigation"><a class="hop prev" href="/cards/"><span>Previous</span>Cards</a><a class="hop next" href="/deals/"><span>Next stop</span>Deals</a></nav>
     </div>
