@@ -762,6 +762,23 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
 .hs-levels .hs-lv-h{margin:0 0 14px!important;font-size:1.1rem;text-transform:uppercase;letter-spacing:.02em}
 .hs-levels .lv4{margin:0}
 .hs-levels .note{margin:14px 0 0}
+/* lv-mobile */
+@media (max-width:560px){
+.hs-levels .lv4{grid-template-columns:1fr 1fr!important;gap:10px!important}
+.hs-levels .lv4 .trip{border-radius:12px}
+.hs-levels .lv4 .trip-route{padding:10px 12px!important;gap:0!important}
+.hs-levels .lv4 .trip-route b{font-size:1.05rem!important;line-height:1.15}
+.hs-levels .lv4 .trip-route em{font-size:.6rem!important;letter-spacing:.04em;margin-top:2px}
+.hs-levels .lv4 .trip-lines{padding:6px 12px 8px!important}
+.hs-levels .lv4 .trip-lines>div{padding:5px 0!important}
+.hs-levels .lv4 .trip-lines dt{font-size:.58rem!important}
+.hs-levels .lv4 .trip-lines dd{font-size:.86rem!important}
+.hs-levels .lv4 .total dd{font-size:1.05rem!important}
+.hs-levels .lv4 .trip-more{margin:2px 10px 10px!important;padding:7px 8px!important;font-size:.8rem!important}
+}
+/* lv-more */
+.lv-more-out{display:none}
+@media (max-width:560px){.hs-levels .lv-best .trip-more{display:none!important}.hs-levels .lv-more-out{display:block;text-align:center;margin:12px 0 0!important;padding:10px!important}}
 </style>
 <meta name="impact-site-verification" value="a5431f1f-4d34-41f9-9aa1-87e5e3ec1e27">
 </head>
@@ -840,6 +857,7 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
           <a class="trip-more" href="/strategies/aa-dining-philly/">Read the full strategy →</a>
         </article>
       </div>
+      <a class="trip-more lv-more-out" href="/strategies/aa-dining-philly/">Read the full strategy →</a>
       <p class="note">A VIP diner paying with the Platinum Select or Globe card earns 7 miles and 6 Loyalty Points per dollar.</p>
         </div>
       </section>
