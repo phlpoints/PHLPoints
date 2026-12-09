@@ -739,6 +739,17 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
 .nl-list p { grid-area: sum; margin: 0 !important; }
 .nl-list .sc-go { grid-area: go; margin: 0 !important; line-height: 1.6; }
 }
+/* desktop-cards */
+@media (min-width: 900px) {
+.nl-list { grid-template-columns: 1fr 1fr !important; gap: 18px !important; }
+.nl-list .sc-body { display: flex !important; flex-direction: column; align-items: flex-start !important; text-align: left !important; gap: 10px; padding: 26px 30px !important; height: 100%; }
+.nl-list .sc-meta, .nl-list h3, .nl-list p, .nl-list .sc-go { text-align: left !important; align-self: flex-start !important; }
+.nl-list h3 { text-wrap: pretty; }
+.nl-list .sc-meta { font-size: 14px !important; }
+.nl-list h3 { font-size: 1.45rem !important; line-height: 1.25 !important; }
+.nl-list p { font-size: 1.05rem !important; line-height: 1.55 !important; flex: 1; }
+.nl-list .sc-go { font-size: 1.05rem !important; margin-top: 6px !important; }
+}
 </style>
 <meta name="impact-site-verification" value="a5431f1f-4d34-41f9-9aa1-87e5e3ec1e27">
 </head>
