@@ -763,6 +763,31 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
 .cat-list #shop-list, .cat-list #dine-list { max-height: none !important; overflow: visible; }
 .picks-scroll { max-height: min(78vh, 860px) !important; }
 @media (max-width: 560px) { .picks-scroll { max-height: 74vh !important; } }
+/* dining-levels */
+.howstart .hs-top-h{margin:0 0 16px!important;font-size:1.1rem;text-transform:uppercase;letter-spacing:.02em}
+.hs-levels{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.hs-levels .hs-lv-h{margin:0 0 14px!important;font-size:1.1rem;text-transform:uppercase;letter-spacing:.02em}
+.hs-levels .note{margin:14px 0 0}
+/* hs-trips */
+.hs-trips{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0!important;align-items:stretch}
+.hs-trips .trip{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;margin:0}
+.hs-trips .trip-lines{display:flex;flex-direction:column}
+.hs-trips .trip-lines .total{margin-top:auto}
+.hs-trips .trip-end{margin-top:0!important}
+.hs-more{display:block;text-align:center;margin:14px 0 0!important;padding:10px!important}
+@media (max-width:900px){.hs-trips{grid-template-columns:1fr}}
+@media (max-width:560px){
+.hs-trips{gap:12px}
+.hs-trips .trip{display:flex!important;flex-direction:column}
+.hs-trips .trip-route{padding:10px 12px!important}
+.hs-trips .trip-route b{font-size:1.05rem!important}
+.hs-trips .trip-route em{font-size:.62rem!important}
+.hs-trips .trip-lines{padding:6px 12px 8px!important}
+.hs-trips .trip-lines>div{padding:5px 0!important}
+.hs-trips .trip-lines dt{font-size:.6rem!important}
+.hs-trips .trip-lines dd{font-size:.86rem!important}
+.hs-trips .trip-end{font-size:.86rem!important;padding:8px 12px 12px!important;margin:0!important}
+}
 </style>
 <meta name="impact-site-verification" value="a5431f1f-4d34-41f9-9aa1-87e5e3ec1e27">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many miles does the AA Hotels portal earn?", "acceptedAnswer": {"@type": "Answer", "text": "Paying with the Citi AAdvantage Executive card earns 12x miles per dollar. The Globe card earns 6x. The Platinum Select card earns 3x starting Jan 24, 2027."}}, {"@type": "Question", "name": "How many Loyalty Points do I get for a hotel stay?", "acceptedAnswer": {"@type": "Answer", "text": "Once your stay is complete, you receive a Loyalty Point award. If you log in and pay with an AA credit card, it is usually 15,000 Loyalty Points, and you can often pay a slight upcharge for a larger award."}}, {"@type": "Question", "name": "Is the AA Hotels portal the cheapest place to book?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is usually slightly more expensive than other sites, but you must book there to receive the maximum miles and Loyalty Points."}}, {"@type": "Question", "name": "What does a real trip look like?", "acceptedAnswer": {"@type": "Answer", "text": "A $4,000, 5-night hotel stay in Rome earned 48,000 bonus miles ($4,000 × 12) plus a 23,000 Loyalty Point award, for 71,000 total. The two round-trip tickets to Rome cost 35,000 miles."}}]}</script>
@@ -800,29 +825,13 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
         
       </header>
       <div class="page-body">
-      <div class="sec-head">
-        <div class="sec-num">Steps</div>
-        <div><h3>How to Get Started</h3></div>
-      </div>
       <section class="howstart">
+        <h4 class="hs-lv-h hs-top-h">How to Sign Up</h4>
         <ol class="hs3"><li><span class="hs-n">1</span><h4>Book on the AA Hotels Portal</h4><p>Search for and choose your hotels on the AAdvantage Hotels website. This portal does not offer the cheapest rooms and is usually slightly more expensive than other sites, but you must use this site to receive the maximum return.</p></li><li><span class="hs-n">2</span><h4>Pay with Your AA Executive Card</h4><p>Paying with the Citi AAdvantage Executive card earns 12x miles per dollar. The Globe card earns 6x. The Platinum Select card earns 3x starting Jan 24, 2027.</p></li><li><span class="hs-n">3</span><h4>Maximize Your Loyalty Point Award</h4><p>This is what makes the AA Hotels portal worth it. On top of the 12x bonus miles, you're awarded Loyalty Points once your hotel stay is complete. If you log in and pay with an AA credit card, the award is usually 15,000 Loyalty Points, and you can often pay a slight upcharge for a larger award.</p></li></ol>
         <div class="hs-foot"><a class="hs-join" href="https://www.aadvantagehotels.com/" target="_blank" rel="noopener">Go to AA Hotels →</a><small>Log in with your AAdvantage number and pay with your AA card.</small></div>
-      </section>
-
-      <div class="sec-head" id="latest-picks">
-        <div class="sec-num">Picks</div>
-        <div><h3>AA Hotels: Latest Picks</h3><p class="intro">Twice a week (Sunday and Wednesday) I run three sample searches on the AA Hotels portal (a week in Europe, a weekend in an American city and five days in the Caribbean) and post the hotel that earns the most miles and Loyalty Points per dollar, among hotels guests rate 8/10 or better.</p></div>
-      </div>
-      <div class="trips hotel-picks" id="hotel-picks"></div>
-      <p class="scroll-hint hotel-hint">Scroll the box for more hotels ↓</p>
-      <p class="note" id="hotel-note">Prices and awards change daily, so search the AA Hotels portal to confirm.</p>
-
-
-      <div class="sec-head">
-        <div class="sec-num">Trip log</div>
-        <div><h3>Real trips, real numbers</h3></div>
-      </div>
-      <div class="trips">
+      
+        <div class="hs-levels"><h4 class="hs-lv-h">Real Trips, Real Numbers</h4>
+        <div class="trips hs-trips">
         <article class="trip">
           <div class="trip-route"><b>PHL</b><span aria-hidden="true">✈</span><b>FCO</b><em>Rome · 5 nights</em></div>
           <dl class="trip-lines">
@@ -855,9 +864,18 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
 <div class="total"><dt>Total earned</dt><dd>96,900</dd></div>
 </dl>
 <p class="trip-end">$6,000 paid for a family vacation that included four round-trip tickets and hotels in Naples and Sorrento. Splitting the trip across three hotel stays earned three Loyalty Point awards and AA Gold Status. With Executive Platinum status, we got the larger front-row Main Cabin seats.</p>
-<a class="trip-more" href="/strategies/aa-hotels-real-trips/#naples">Read the full strategy →</a>
 </article>
+        </div>
+        <a class="trip-more hs-more" href="/strategies/aa-hotels-real-trips/">Read the full strategy →</a>
+        </div>
+      </section>
+
+      <div class="sec-head" id="latest-picks">
+        <div><h3>AA Hotels: Latest Picks</h3></div>
       </div>
+      <div class="trips hotel-picks" id="hotel-picks"></div>
+      <p class="scroll-hint hotel-hint">Scroll the box for more hotels ↓</p>
+      <p class="note" id="hotel-note">Prices and awards change daily, so search the AA Hotels portal to confirm.</p>
 
 
 
@@ -2081,7 +2099,7 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
     var shop = (d.shopping || []).slice(0, 10);
     var today = new Date(); today = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
     var extra = (d.shopping_extra || []).filter(function (s) { return !s.until || s.until >= today; });
-    if (document.getElementById('shop-list')) document.getElementById('shop-list').innerHTML = extra.map(function (s) { return row('\u2605 ' + s.store, s.rate, s.note); }).join('') + (shop.length ? shop.map(function (s, i) { return row((i + 1) + '. ' + s.store, s.rate, s.note); }).join('') : row('No offers', 'Check the AA Shopping portal'));
+    if (document.getElementById('shop-list')) document.getElementById('shop-list').innerHTML = extra.map(function (s) { return row('\u2605 ' + s.store, s.rate, ''); }).join('') + (shop.length ? shop.map(function (s, i) { return row((i + 1) + '. ' + s.store, s.rate, ''); }).join('') : row('No offers', 'Check the AA Shopping portal'));
     var dine = d.dining || [], dl = document.getElementById('dine-list');
     if (!dl) {} else if (dine.length) {
       dl.innerHTML = dine.slice(0, 10).map(function (r, i) { return row((i + 1) + '. ' + r.name, r.cuisine, ''); }).join('');

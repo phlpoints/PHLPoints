@@ -2074,7 +2074,7 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
     var shop = (d.shopping || []).slice(0, 10);
     var today = new Date(); today = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
     var extra = (d.shopping_extra || []).filter(function (s) { return !s.until || s.until >= today; });
-    if (document.getElementById('shop-list')) document.getElementById('shop-list').innerHTML = extra.map(function (s) { return row('\u2605 ' + s.store, s.rate, s.note); }).join('') + (shop.length ? shop.map(function (s, i) { return row((i + 1) + '. ' + s.store, s.rate, s.note); }).join('') : row('No offers', 'Check the AA Shopping portal'));
+    if (document.getElementById('shop-list')) document.getElementById('shop-list').innerHTML = extra.map(function (s) { return row('\u2605 ' + s.store, s.rate, ''); }).join('') + (shop.length ? shop.map(function (s, i) { return row((i + 1) + '. ' + s.store, s.rate, ''); }).join('') : row('No offers', 'Check the AA Shopping portal'));
     var dine = d.dining || [], dl = document.getElementById('dine-list');
     if (!dl) {} else if (dine.length) {
       dl.innerHTML = dine.slice(0, 10).map(function (r, i) { return row((i + 1) + '. ' + r.name, r.cuisine, ''); }).join('');

@@ -754,6 +754,11 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
 .cat-list #shop-list, .cat-list #dine-list { max-height: none !important; overflow: visible; }
 .picks-scroll { max-height: min(78vh, 860px) !important; }
 @media (max-width: 560px) { .picks-scroll { max-height: 74vh !important; } }
+/* dining-levels */
+.howstart .hs-top-h{margin:0 0 16px!important;font-size:1.1rem;text-transform:uppercase;letter-spacing:.02em}
+.hs-levels{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.hs-levels .hs-lv-h{margin:0 0 14px!important;font-size:1.1rem;text-transform:uppercase;letter-spacing:.02em}
+.hs-levels .note{margin:14px 0 0}
 </style>
 <meta name="impact-site-verification" value="a5431f1f-4d34-41f9-9aa1-87e5e3ec1e27">
 </head>
@@ -789,18 +794,14 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
         <p class="intro">The American Airlines Shopping Portal is a great way to accrue multiple Bonus Mile and Loyalty Points through everyday purchases you were going to make anyway. While the American Airlines Credit Cards do not let you to earn multipliers on categories, it does allow you to earn multipliers on participating stores. These multipliers can outperform the best Credit Card redemptions. If you are going to make an online purchase, always check the American Airlines Shopping Portal to see if that store participates in the program and click through the links. Always check <a href="#top-10">the list below</a> to see which participating store has the best miles multiplier as they change every day.</p>
       </header>
       <div class="page-body">
-      <div class="sec-head">
-        <div class="sec-num">Steps</div>
-        <div><h3>How to Get Started</h3></div>
-      </div>
       <section class="howstart">
+        <h4 class="hs-lv-h hs-top-h">How to Sign Up</h4>
         <ol><li><span class="hs-n">1</span><h4>Log in to the AA Shopping Portal</h4><p>Go to the AAdvantage eShopping website and sign in with your AAdvantage number. More than 1,200 online stores take part, from department stores to Apple and travel sites. The free Chrome browser button can remind you when a site you're on pays miles.</p></li><li><span class="hs-n">2</span><h4>Click Through to the Store</h4><p>Find the store and check its rate, typically 1 to 10 miles per dollar. Clicking through sends you to the store's own site with a tracking link. Start every order from the portal, and avoid coupon codes the store doesn't list, or the order may not track.</p></li><li><span class="hs-n">3</span><h4>Pay with Your AA Credit Card</h4><p>Check out as usual in the same browser session. Paying with an AAdvantage card adds the card's miles and 1 Loyalty Point per dollar on top of the portal miles. If SimplyMiles has a matching offer, activate it first and the same purchase pays a third time.</p></li><li><span class="hs-n">4</span><h4>Watch for the Confirmation Emails</h4><p>The portal emails you when it tracks the order. Miles usually post within a few days but can take up to 15 business days. If they're still missing after that, file a claim with eShopping customer service.</p></li></ol>
         <div class="hs-foot"><a class="hs-join" href="https://www.aadvantageeshopping.com/" target="_blank" rel="noopener">Go to AA Shopping →</a><small>Log in with your AAdvantage number, then click through to the store.</small></div>
       </section>
 
       <div class="sec-head" id="top-10">
-        <div class="sec-num">Top 10</div>
-        <div><h3>Top 10 Popular Stores on AA Shopping</h3><p class="intro">Today's AA Shopping rates at the big-name stores most people actually shop, highest rate first. Every portal mile is also a Loyalty Point. Amazon, Walmart and Target aren't on the portal.</p></div>
+        <div><h3>Top 10 Popular Stores on AA Shopping</h3></div>
       </div>
       <article class="trip deal-card cat-list">
         <div class="trip-route"><b>Top 10</b><span aria-hidden="true">·</span><b>AA Shopping</b><em>Rates change daily, so confirm on the portal before you buy</em></div>
@@ -2021,7 +2022,7 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
     var shop = (d.shopping || []).slice(0, 10);
     var today = new Date(); today = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
     var extra = (d.shopping_extra || []).filter(function (s) { return !s.until || s.until >= today; });
-    if (document.getElementById('shop-list')) document.getElementById('shop-list').innerHTML = extra.map(function (s) { return row('\u2605 ' + s.store, s.rate, s.note); }).join('') + (shop.length ? shop.map(function (s, i) { return row((i + 1) + '. ' + s.store, s.rate, s.note); }).join('') : row('No offers', 'Check the AA Shopping portal'));
+    if (document.getElementById('shop-list')) document.getElementById('shop-list').innerHTML = extra.map(function (s) { return row('\u2605 ' + s.store, s.rate, ''); }).join('') + (shop.length ? shop.map(function (s, i) { return row((i + 1) + '. ' + s.store, s.rate, ''); }).join('') : row('No offers', 'Check the AA Shopping portal'));
     var dine = d.dining || [], dl = document.getElementById('dine-list');
     if (!dl) {} else if (dine.length) {
       dl.innerHTML = dine.slice(0, 10).map(function (r, i) { return row((i + 1) + '. ' + r.name, r.cuisine, ''); }).join('');
