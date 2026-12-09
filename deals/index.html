@@ -736,6 +736,49 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
 .cat-list #shop-list, .cat-list #dine-list { max-height: none !important; overflow: visible; }
 .picks-scroll { max-height: min(78vh, 860px) !important; }
 @media (max-width: 560px) { .picks-scroll { max-height: 74vh !important; } }
+/* deals-compact */
+.nl-first{display:flex;align-items:center;gap:20px;margin:28px 0 8px;padding:22px 26px;border-radius:16px;background:var(--paper);border:1px solid var(--line);border-left:4px solid #f6c372}
+.nl-first .nlf-text b{display:block;font-size:1.15rem;color:var(--ink);margin-bottom:4px}
+.nl-first .nlf-text p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.5}
+.nl-first .nlf-btn{flex:none;display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:800;margin-left:auto}
+.nl-first .nlf-btn svg{width:18px;height:18px}
+.nl-first .nlf-ig{background:#fff;color:#12223a!important;border:1px solid var(--line)}
+.nl-first .nlf-ig:hover{background:#e8eef6}
+@media (max-width:640px){.nl-first{flex-direction:column;align-items:stretch;padding:20px}.nl-first .nlf-btn{justify-content:center;margin-left:0}}
+.picks-scroll{max-height:min(88vh,1100px)!important}
+.picks-scroll .picks-table th{padding:10px 14px;font-size:.64rem}
+.picks-scroll .picks-table td{padding:9px 14px}
+.picks-scroll .picks-table td b.mi,.picks-scroll .picks-table td b.usd{font-size:1rem}
+.picks-scroll .picks-table td small{font-size:.78rem;margin-top:1px}
+.picks-scroll .picks-table td.sp{font-weight:400;font-size:.8rem;color:var(--muted)}
+.picks-scroll .picks-table td.cpmc{white-space:nowrap}
+.picks-scroll .picks-table .cpm{display:inline-block;margin:0;font-size:.82rem;font-weight:800;color:#2a8a4a;background:#e6f4ea;border-radius:999px;padding:3px 9px}
+.picks-scroll .picks-table .cpm em{font-style:normal;font-weight:600}
+.picks-scroll .picks-table a.guide{margin-top:3px;font-size:.74rem}
+@media (max-width:900px) and (min-width:561px){.picks-scroll .picks-table td.cpmc{order:5}}
+@media (max-width:560px){
+.picks-scroll{max-height:80vh!important}
+.picks-scroll .picks-table tr{grid-template-columns:1fr auto auto!important;gap:1px 8px!important;padding:9px 12px!important;align-items:center!important}
+.picks-scroll .picks-table td{padding:0}
+.picks-scroll .picks-table td:first-child{grid-column:1!important;grid-row:1!important}
+.picks-scroll .picks-table td:first-child b{font-size:.95rem}
+.picks-scroll .picks-table td:first-child small{display:inline;margin-left:6px;font-size:.78rem}
+.picks-scroll .picks-table td:first-child a.guide{margin:0 0 0 6px}
+.picks-scroll .picks-table td.dt{grid-column:1!important;grid-row:2!important;font-size:.82rem}
+.picks-scroll .picks-table td:nth-child(3){grid-column:2 / 4!important;grid-row:1 / span 2!important;text-align:right}
+.picks-scroll .picks-table td:nth-child(3) small{font-size:.72rem}
+.picks-scroll .picks-table td.sp{grid-column:1!important;grid-row:3!important;font-size:.7rem;align-self:center}
+.picks-scroll .picks-table td.fare{grid-column:2!important;grid-row:3!important;text-align:right}
+.picks-scroll .picks-table td.fare b.usd{font-size:.82rem}
+.picks-scroll .picks-table td.fare small{display:none}
+.picks-scroll .picks-table td.fare b.usd+small{display:none}
+.picks-scroll .picks-table td.fare:not(:has(b)) small{display:inline;font-size:.72rem}
+.picks-scroll .picks-table td.cpmc{grid-column:3!important;grid-row:3!important;text-align:right}
+.picks-scroll .picks-table td.cpmc:empty{display:none}
+.picks-scroll .picks-table .cpm{font-size:.72rem;padding:2px 7px}
+.picks-scroll .picks-table .cpm em{display:none}
+.picks-scroll .picks-table .cpm::after{content:"/mi";font-weight:600}
+}
 </style>
 <meta name="impact-site-verification" value="a5431f1f-4d34-41f9-9aa1-87e5e3ec1e27">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How often are the PHL reward flights updated?", "acceptedAnswer": {"@type": "Answer", "text": "Flights are added throughout the day as I find them. AA Shopping and AA Dining are updated every morning, and AA Hotels picks are updated twice a week, on Sunday and Wednesday."}}, {"@type": "Question", "name": "Are the reward prices guaranteed?", "acceptedAnswer": {"@type": "Answer", "text": "No. Reward prices change quickly, so always confirm on aa.com or the American app before you book. PHL Points is not affiliated with American Airlines."}}, {"@type": "Question", "name": "How long do reward flight picks stay on the page?", "acceptedAnswer": {"@type": "Answer", "text": "Picks drop off automatically 21 days after I spot them or once the travel date passes."}}, {"@type": "Question", "name": "How many miles can I earn at Philly restaurants with AA Dining?", "acceptedAnswer": {"@type": "Answer", "text": "Pay with a registered card at a participating restaurant to earn up to 5 miles and 5 Loyalty Points per dollar. There are hundreds of participating restaurants within 30 miles of Philadelphia."}}]}</script>
@@ -779,8 +822,7 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
 <p class="scroll-hint">Scroll the box for more picks ↓</p>
 <p class="note">Flying to Europe? See <a href="/travel-gear/">my travel essentials</a>. The 📖 links on European flights go to Rick Steves, my preferred guidebooks for planning a trip.</p>
 <p class="note">Picks drop off automatically 21 days after I spot them or once the travel date passes. PHL Points is not affiliated with American Airlines and cannot guarantee availability or pricing.</p>
-<a class="portal-link news-pill deals-news" data-goatcounter-click="newsletter-deals" data-goatcounter-title="Newsletter signup (deals)" href="https://phlpoints.beehiiv.com/?utm_source=phlpoints&amp;utm_campaign=deals" target="_blank" rel="noopener"><span class="pl-ico" aria-hidden="true">✉️</span><span><b>Weekly email</b><small>Most Fridays I send this week&#39;s top five deals and one strategy.</small></span><span class="pl-go">Sign up →</span></a>
-<a class="ig-banner" style="margin-top:36px" href="https://www.instagram.com/phlpoints/" target="_blank" rel="noopener"><span class="ig-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span><span><b>New deals hit Instagram first.</b> Follow @phlpoints and turn on post notifications so you see fares before they disappear.</span><span class="ig-go">Follow →</span></a>
+<div class="nl-first ig-first"><div class="nlf-text"><b>New Reward Flights Hit Instagram First</b><p>Follow @phlpoints and turn on post notifications so you see new reward flights before they disappear.</p></div><a class="nlf-btn nlf-ig" href="https://www.instagram.com/phlpoints/" target="_blank" rel="noopener" data-goatcounter-click="ig-deals" data-goatcounter-title="Instagram (deals page)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><b>@phlpoints</b></a></div>
 <section class="page-faq" style="margin-top:40px">
         <h2 style="font-size:1.6rem;margin:0 0 14px">PHL Deals FAQ</h2>
         <details class="faq"><summary>How often are the PHL reward flights updated?</summary><p>Flights are added throughout the day as I find them.</p></details>
@@ -2048,7 +2090,7 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
       var n = function (s) { return parseFloat(String(s || '').replace(/[^0-9.]/g, '')) || 0; };
       var fare = n(k.fare), fees = n(k.cash), miles = n(k.miles);
       if (!fare || !miles || fare <= fees) return '';
-      return '<span class="cpm">' + ((fare - fees) / miles * 100).toFixed(1) + '\u00a2 per mile</span>';
+      return '<span class="cpm">' + ((fare - fees) / miles * 100).toFixed(1) + '\u00a2<em> per mile</em></span>';
     }
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var live = picks.filter(function (k) {
@@ -2058,14 +2100,15 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
       return true;
     }).sort(function (a, b) { return (day(b.spotted) || 0) - (day(a.spotted) || 0); });
     if (!live.length) { list.innerHTML = '<tbody><tr><td class="none">No picks right now. New finds are posted here as soon as I spot them, so check back soon.</td></tr></tbody>'; return; }
-    list.innerHTML = '<thead><tr><th>Route</th><th>Travel dates</th><th>Miles + taxes, per person</th><th>Cash fare, per person</th><th>Spotted</th></tr></thead><tbody>' + live.map(function (k) {
+    list.innerHTML = '<thead><tr><th>Route</th><th>Travel dates</th><th>Miles + taxes, per person</th><th>Cash fare, per person</th><th>Cents per mile</th><th>Spotted</th></tr></thead><tbody>' + live.map(function (k) {
       var sp = day(k.spotted), age = sp ? Math.round((today - sp) / 86400000) : 0;
       var when = sp ? sp.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
       var stale = age > 7 ? '<small class="stale">May be gone, search to confirm</small>' : '';
       return '<tr data-region="' + region(k) + '"><td data-l="Route"><b>' + esc(k.route) + '</b><small>' + esc(k.city || '') + '</small>' + guide(k) + '</td>' +
         '<td data-l="Travel dates" class="dt">' + esc(k.dates) + '</td>' +
         '<td data-l="Miles + taxes"><b class="mi">' + esc(k.miles) + '</b><small>' + esc(k.cash || '') + ' · ' + esc((k.cabin || '').replace(/, (round trip|per person).*$/, '')) + '</small></td>' +
-        '<td data-l="Cash fare" class="fare">' + (k.fare ? '<b class="usd">' + esc(k.fare) + '</b><small>' + esc(k.fare_cabin || '') + '</small>' + cpm(k) : '<small>Check aa.com</small>') + '</td>' +
+        '<td data-l="Cash fare" class="fare">' + (k.fare ? '<b class="usd">' + esc(k.fare) + '</b><small>' + esc(k.fare_cabin || '') + '</small>' : '<small>Check aa.com</small>') + '</td>' +
+        '<td data-l="Value" class="cpmc">' + cpm(k) + '</td>' +
         '<td data-l="Spotted" class="sp">' + esc(when) + stale + '</td></tr>';
     }).join('') + '</tbody>';
     var bar = document.getElementById('pick-filter');

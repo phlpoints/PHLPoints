@@ -2078,7 +2078,7 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
       var n = function (s) { return parseFloat(String(s || '').replace(/[^0-9.]/g, '')) || 0; };
       var fare = n(k.fare), fees = n(k.cash), miles = n(k.miles);
       if (!fare || !miles || fare <= fees) return '';
-      return '<span class="cpm">' + ((fare - fees) / miles * 100).toFixed(1) + '\u00a2 per mile</span>';
+      return '<span class="cpm">' + ((fare - fees) / miles * 100).toFixed(1) + '\u00a2<em> per mile</em></span>';
     }
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var live = picks.filter(function (k) {
@@ -2088,14 +2088,15 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
       return true;
     }).sort(function (a, b) { return (day(b.spotted) || 0) - (day(a.spotted) || 0); });
     if (!live.length) { list.innerHTML = '<tbody><tr><td class="none">No picks right now. New finds are posted here as soon as I spot them, so check back soon.</td></tr></tbody>'; return; }
-    list.innerHTML = '<thead><tr><th>Route</th><th>Travel dates</th><th>Miles + taxes, per person</th><th>Cash fare, per person</th><th>Spotted</th></tr></thead><tbody>' + live.map(function (k) {
+    list.innerHTML = '<thead><tr><th>Route</th><th>Travel dates</th><th>Miles + taxes, per person</th><th>Cash fare, per person</th><th>Cents per mile</th><th>Spotted</th></tr></thead><tbody>' + live.map(function (k) {
       var sp = day(k.spotted), age = sp ? Math.round((today - sp) / 86400000) : 0;
       var when = sp ? sp.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
       var stale = age > 7 ? '<small class="stale">May be gone, search to confirm</small>' : '';
       return '<tr data-region="' + region(k) + '"><td data-l="Route"><b>' + esc(k.route) + '</b><small>' + esc(k.city || '') + '</small>' + guide(k) + '</td>' +
         '<td data-l="Travel dates" class="dt">' + esc(k.dates) + '</td>' +
         '<td data-l="Miles + taxes"><b class="mi">' + esc(k.miles) + '</b><small>' + esc(k.cash || '') + ' · ' + esc((k.cabin || '').replace(/, (round trip|per person).*$/, '')) + '</small></td>' +
-        '<td data-l="Cash fare" class="fare">' + (k.fare ? '<b class="usd">' + esc(k.fare) + '</b><small>' + esc(k.fare_cabin || '') + '</small>' + cpm(k) : '<small>Check aa.com</small>') + '</td>' +
+        '<td data-l="Cash fare" class="fare">' + (k.fare ? '<b class="usd">' + esc(k.fare) + '</b><small>' + esc(k.fare_cabin || '') + '</small>' : '<small>Check aa.com</small>') + '</td>' +
+        '<td data-l="Value" class="cpmc">' + cpm(k) + '</td>' +
         '<td data-l="Spotted" class="sp">' + esc(when) + stale + '</td></tr>';
     }).join('') + '</tbody>';
     var bar = document.getElementById('pick-filter');
