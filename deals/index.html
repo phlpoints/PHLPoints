@@ -782,6 +782,26 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
 /* deals-disc */
 .ig-first{margin-top:18px!important}
 .deals-disc{font-size:.8rem!important;margin-top:10px!important}
+/* deals-slim */
+@media (max-width:560px){
+.picks-scroll{max-height:90vh!important}
+.picks-scroll .picks-table tr{grid-template-columns:1fr auto auto!important;gap:0 8px!important;padding:6px 12px!important;line-height:1.3}
+.picks-scroll .picks-table td:first-child{grid-column:1!important;grid-row:1!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.picks-scroll .picks-table td:first-child b{font-size:.92rem}
+.picks-scroll .picks-table td:first-child small{font-size:.74rem;margin-left:5px}
+.picks-scroll .picks-table td:first-child a.guide{font-size:0!important;margin-left:4px}
+.picks-scroll .picks-table td:first-child a.guide::first-letter{font-size:.85rem}
+.picks-scroll .picks-table td.dt{grid-column:1!important;grid-row:2!important;font-size:.78rem;color:var(--muted)}
+.picks-scroll .picks-table td:nth-child(3){grid-column:2 / 4!important;grid-row:1!important;text-align:right;white-space:nowrap}
+.picks-scroll .picks-table td:nth-child(3) b.mi{font-size:.92rem;display:inline}
+.picks-scroll .picks-table td:nth-child(3) small{display:inline!important;font-size:.74rem;margin-left:4px}
+.picks-scroll .picks-table td:nth-child(3) .cab{display:none}
+.picks-scroll .picks-table td.sp{display:none!important}
+.picks-scroll .picks-table td.fare{grid-column:2!important;grid-row:2!important;font-size:.78rem}
+.picks-scroll .picks-table td.fare b.usd{font-size:.78rem;font-weight:600;color:var(--muted)}
+.picks-scroll .picks-table td.cpmc{grid-column:3!important;grid-row:2!important}
+.picks-scroll .picks-table .cpm{font-size:.7rem;padding:1px 7px}
+}
 </style>
 <meta name="impact-site-verification" value="a5431f1f-4d34-41f9-9aa1-87e5e3ec1e27">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How often are the PHL reward flights updated?", "acceptedAnswer": {"@type": "Answer", "text": "Flights are added throughout the day as I find them. AA Shopping and AA Dining are updated every morning, and AA Hotels picks are updated twice a week, on Sunday and Wednesday."}}, {"@type": "Question", "name": "Are the reward prices guaranteed?", "acceptedAnswer": {"@type": "Answer", "text": "No. Reward prices change quickly, so always confirm on aa.com or the American app before you book. PHL Points is not affiliated with American Airlines."}}, {"@type": "Question", "name": "How long do reward flight picks stay on the page?", "acceptedAnswer": {"@type": "Answer", "text": "Picks drop off automatically 21 days after I spot them (45 days for trips more than two months out) or once the travel date passes."}}, {"@type": "Question", "name": "How many miles can I earn at Philly restaurants with AA Dining?", "acceptedAnswer": {"@type": "Answer", "text": "Pay with a registered card at a participating restaurant to earn up to 5 miles and 5 Loyalty Points per dollar. There are hundreds of participating restaurants within 30 miles of Philadelphia."}}]}</script>
@@ -2108,7 +2128,7 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
       var stale = age > 7 ? '<small class="stale">May be gone, search to confirm</small>' : '';
       return '<tr data-region="' + region(k) + '"><td data-l="Route"><b>' + esc(k.route) + '</b><small>' + esc(k.city || '') + '</small>' + guide(k) + '</td>' +
         '<td data-l="Travel dates" class="dt">' + esc(k.dates) + '</td>' +
-        '<td data-l="Miles + taxes"><b class="mi">' + esc(k.miles) + '</b><small>' + esc(k.cash || '') + ' · ' + esc((k.cabin || '').replace(/, (round trip|per person).*$/, '')) + '</small></td>' +
+        '<td data-l="Miles + taxes"><b class="mi">' + esc(k.miles) + '</b><small><span class="tx">' + esc(k.cash || '') + '</span><span class="cab"> · ' + esc((k.cabin || '').replace(/, (round trip|per person).*$/, '')) + '</span></small></td>' +
         '<td data-l="Cash fare" class="fare">' + (k.fare ? '<b class="usd">' + esc(k.fare) + '</b><small>' + esc(k.fare_cabin || '') + '</small>' : '<small>Check aa.com</small>') + '</td>' +
         '<td data-l="Value" class="cpmc">' + cpm(k) + '</td>' +
         '<td data-l="Spotted" class="sp">' + esc(when) + stale + '</td></tr>';
