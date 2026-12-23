@@ -843,6 +843,12 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
 <div class="pick-filter" id="pick-filter" aria-label="Filter reward flights"><button type="button" data-f="all" class="on" aria-pressed="true">All<span></span></button><button type="button" data-f="us" aria-pressed="false">U.S.<span></span></button><button type="button" data-f="intl" aria-pressed="false">International<span></span></button></div>
 <div class="picks-scroll"><div class="picks-wrap"><table class="picks-table" id="picks-list"></table></div></div>
 <p class="scroll-hint">Scroll the box for more picks ↓</p>
+<div class="avios-box" id="avios-box">
+<h2 class="avios-h">Use Your Chase or Amex Points</h2>
+<p class="intro avios-intro">American Airlines flights booked with British Airways Avios instead of AA miles. Chase Ultimate Rewards and Amex Membership Rewards points transfer to Avios 1:1, so you can fly the same American flights from PHL without touching your AA miles. Check the price on ba.com before you transfer, since transfers cannot be undone.</p>
+<div class="picks-scroll"><div class="picks-wrap"><table class="picks-table" id="avios-list"></table></div></div>
+</div>
+<style>.avios-box{margin:34px 0 8px;padding:22px 22px 10px;border:2px solid #f6c372;border-radius:16px;background:rgba(246,195,114,.07)}.avios-h{font-size:1.5rem;margin:0 0 8px}.avios-intro{margin:0 0 14px}#avios-list .cpm::after{content:"/pt"}</style>
 <div class="nl-first ig-first"><div class="nlf-text"><b>New Reward Flights Hit Instagram First</b><p>Follow @phlpoints and turn on post notifications so you see new reward flights before they disappear.</p></div><a class="nlf-btn nlf-ig" href="https://www.instagram.com/phlpoints/" target="_blank" rel="noopener" data-goatcounter-click="ig-deals" data-goatcounter-title="Instagram (deals page)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><b>@phlpoints</b></a></div>
 <p class="note deals-disc">Picks drop off automatically 21 days after I spot them (45 days for trips more than two months out) or once the travel date passes. PHL Points is not affiliated with American Airlines and cannot guarantee availability or pricing.</p>
 <section class="page-faq" style="margin-top:40px">
@@ -2236,7 +2242,7 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
       var n = function (s) { return parseFloat(String(s || '').replace(/[^0-9.]/g, '')) || 0; };
       var fare = n(k.fare), fees = n(k.cash), miles = n(k.miles);
       if (!fare || !miles || fare <= fees) return '';
-      return '<span class="cpm">' + ((fare - fees) / miles * 100).toFixed(1) + '\u00a2<em> per mile</em></span>';
+      return '<span class="cpm">' + ((fare - fees) / miles * 100).toFixed(1) + '\u00a2<em> per ' + (/avios/i.test(k.miles) ? 'point' : 'mile') + '</em></span>';
     }
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var live = picks.filter(function (k) {
@@ -2245,6 +2251,22 @@ footer .wrap>p:last-child{line-height:1.7;text-align:justify;-webkit-hyphens:aut
       if (sp && (today - sp) / 86400000 > ((dep && (dep - sp) / 86400000 > 60) ? 45 : 21)) return false;
       return true;
     }).sort(function (a, b) { return (day(b.spotted) || 0) - (day(a.spotted) || 0); });
+    var avios = live.filter(function (k) { return /avios/i.test(k.miles); });
+    live = live.filter(function (k) { return !/avios/i.test(k.miles); });
+    (function () {
+      var al = document.getElementById('avios-list'), ab = document.getElementById('avios-box');
+      if (!al) return;
+      if (!avios.length) { if (ab) ab.style.display = 'none'; return; }
+      al.innerHTML = '<thead><tr><th>Route</th><th>Travel dates</th><th>Avios + taxes, per person</th><th>Cash fare, per person</th><th>Cents per point</th><th>Spotted</th></tr></thead><tbody>' + avios.map(function (k) {
+        var sp = day(k.spotted), when = sp ? sp.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+        return '<tr><td data-l="Route"><b>' + esc(k.route) + '</b><small>' + esc(k.city || '') + '</small></td>' +
+          '<td data-l="Travel dates" class="dt">' + esc(k.dates) + '</td>' +
+          '<td data-l="Avios + taxes"><b class="mi">' + esc(k.miles) + '</b><small><span class="tx">' + esc(k.cash || '') + '</span><span class="cab"> · book on ba.com</span></small></td>' +
+          '<td data-l="Cash fare" class="fare">' + (k.fare ? '<b class="usd">' + esc(k.fare) + '</b><small>' + esc(k.fare_cabin || '') + '</small>' : '') + '</td>' +
+          '<td data-l="Value" class="cpmc">' + cpm(k) + '</td>' +
+          '<td data-l="Spotted" class="sp">' + esc(when) + '</td></tr>';
+      }).join('') + '</tbody>';
+    })();
     if (!live.length) { list.innerHTML = '<tbody><tr><td class="none">No picks right now. New finds are posted here as soon as I spot them, so check back soon.</td></tr></tbody>'; return; }
     list.innerHTML = '<thead><tr><th>Route</th><th>Travel dates</th><th>Miles + taxes, per person</th><th>Cash fare, per person</th><th>Cents per mile</th><th>Spotted</th></tr></thead><tbody>' + live.map(function (k) {
       var sp = day(k.spotted), age = sp ? Math.round((today - sp) / 86400000) : 0;
